@@ -1,1 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075c4c">
+<title>بوابة الإشراف الرياضي | إدارة الدوريات والبطولات</title>
 
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green: #075c4c;
+  --deep: #073d37;
+  --mint: #e9f4f1;
+  --gold: #e9c45d;
+  --ink: #143b36;
+  --muted: #738681;
+  --bg: #f4f7f6;
+  --line: #e2ece9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+}
+
+button, select { font: inherit; }
+
+.site-title {
+  height: 48px;
+  background: #fff;
+  color: #777;
+  padding: 10px max(20px, calc((100% - 1180px) / 2));
+  font-size: 15px;
+}
+
+.topbar {
+  background: linear-gradient(110deg, #075c4c, #0d6258 60%, #084b45);
+  color: white;
+  box-shadow: 0 7px 20px #073d3726;
+}
+
+.nav {
+  max-width: 1180px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff46;
+  border-radius: 14px;
+  background: #ffffff16;
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.brand h1 {
+  font-size: 19px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.brand p {
+  font-size: 12px;
+  color: #d2e5df;
+  margin: 2px 0 0;
+}
+
+.byline {
+  font-size: 11px;
+  color: #e2efeb;
+  background: #ffffff16;
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill, .homebtn {
+  border: 1px solid #ffffff3b;
+  background: #ffffff18;
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.pill:hover { background: #ffffff2b; }
+
+.homebtn {
+  background: #fff;
+  color: var(--green);
+}
+
+.selectwrap { position: relative; }
+
+.selectwrap select {
+  appearance: none;
+  color: white;
+  background: #06483f;
+  border: 1px solid #ffffff36;
+  border-radius: 11px;
+  padding: 9px 34px 9px 14px;
+  min-width: 220px;
+  cursor: pointer;
+}
+
+.selectwrap:after {
+  content: '⌄';
+  position: absolute;
+  right: 13px;
+  top: 5px;
+  color: white;
+  pointer-events: none;
+}
+
+.selectwrap option {
+  color: #143b36;
+  background: white;
+}
+
+.main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 22px 24px 50px;
+}
+
+.hero {
+  border-radius: 30px;
+  padding: 30px clamp(22px, 5vw, 54px);
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 8% 100%, #0c7a61 0, transparent 55%),
+    linear-gradient(115deg, #08705b, #07544c 72%, #06463f);
+  box-shadow: 0 14px 28px #063d3520;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero:after {
+  content: '🏆';
+  position: absolute;
+  left: 35px;
+  top: 24px;
+  font-size: 90px;
+  opacity: .08;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff20;
+  color: #f2d981;
+  border-radius: 30px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero h2 {
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.45;
+  margin: 9px 0 5px;
+  font-weight: 800;
+}
+
+.hero .desc {
+  margin: 0;
+  color: #d7e9e4;
+  max-width: 820px;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.supervisor {
+  margin-top: 16px;
+  border: 1px solid #ffffff32;
+  background: #ffffff12;
+  border-radius: 18px;
+  padding: 13px 18px;
+  text-align: center;
+}
+
+.supervisor span {
+  display: block;
+  font-size: 12px;
+  color: #e0eee9;
+}
+
+.supervisor strong {
+  display: block;
+  color: var(--gold);
+  font-size: 17px;
+  margin: 3px 0;
+}
+
+.supervisor small {
+  font-size: 11px;
+  color: #d8e8e3;
+}
+
+.section { margin-top: 27px; }
+
+.section-title {
+  font-size: 20px;
+  margin: 0 0 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.card {
+  position: relative;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 17px 18px;
+  min-height: 151px;
+  cursor: pointer;
+  text-align: right;
+  color: inherit;
+  transition: .18s;
+  box-shadow: 0 3px 12px #123b3608;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #9acabd;
+  box-shadow: 0 10px 24px #123b3612;
+}
+
+.cardtop {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.emoji {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: #e9f4f1;
+  font-size: 23px;
+  flex: none;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 10px 0 14px;
+}
+
+.tag {
+  display: inline-block;
+  border-radius: 20px;
+  background: #eaf5f1;
+  color: #176454;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.meta {
+  float: left;
+  color: #84938f;
+  font-size: 12px;
+}
+
+.arrow {
+  color: var(--green);
+  font-size: 19px;
+  margin-right: 6px;
+}
+
+.footer {
+  text-align: center;
+  color: #83928e;
+  font-size: 12px;
+  margin-top: 32px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  background: #143b36;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px #0002;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .2s;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #092e29a8;
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal.show { display: grid; }
+
+.dialog {
+  width: min(410px, 100%);
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 60px #0003;
+}
+
+.dialog h3 { margin: 0 0 7px; }
+
+.dialog p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.dialog input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px;
+  margin: 5px 0 14px;
+}
+
+.dialog .row {
+  display: flex;
+  gap: 8px;
+}
+
+.dialog button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--green);
+  color: #fff;
+}
+
+.secondary {
+  background: #edf3f1;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav { padding: 13px 16px; }
+  .brand { width: 100%; }
+  .actions { width: 100%; flex-wrap: wrap; }
+  .selectwrap { flex: 1; }
+  .selectwrap select { width: 100%; min-width: 0; }
+  .main { padding: 16px; }
+  .hero { padding: 24px 22px; border-radius: 24px; }
+  .hero:after { font-size: 60px; left: 15px; }
+  .site-title { font-size: 13px; }
+  .byline { margin-right: auto; }
+}
+
+@media (max-width: 500px) {
+  .grid { grid-template-columns: 1fr; }
+  .card { min-height: auto; }
+  .hero h2 { font-size: 23px; }
+  .hero .desc { font-size: 13px; }
+  .brand h1 { font-size: 17px; }
+  .byline { order: 3; margin: 0; }
+  .pill, .homebtn { padding: 8px 10px; font-size: 12px; }
+  .section-title { font-size: 18px; }
+}
+</style>
+</head>
+
+<body>
+<div class="site-title">بوابة الإشراف الرياضي | إدارة الدوريات والبطولات</div>
+
+<header class="topbar">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">🏆</div>
+      <div>
+        <h1>بوابة الإشراف الرياضي</h1>
+        <p>جميع الدوريات والبطولات في مكان واحد</p>
+      </div>
+    </div>
+
+    <span class="byline">محمد بن عبدالحكيم السعيد/جواد بن خالد العنقري</span>
+
+    <div class="actions">
+      <button class="pill" id="sync">⟳ &nbsp;متصل بالسحابة</button>
+      <button class="pill" id="admin">♙ &nbsp;دخول المشرف</button>
+      <button class="homebtn" id="home">⌂ &nbsp;الرئيسية</button>
+
+      <div class="selectwrap">
+        <select id="tournament">
+          <option>⚽ دوري كرة القدم</option>
+          <option>🏆 كأس الحلقة (خروج مغلوب)</option>
+          <option>⚡ سوبر الحلقة (3 مباريات)</option>
+          <option>🏐 دوري كرة الطائرة</option>
+          <option>🕹️ كرة قدم الطاولة (فرفيرة)</option>
+          <option>🏓 تنس طاولة (فردي)</option>
+          <option>🏒 هوكي الطاولة (فردي)</option>
+          <option>🎮 بطولة فيفا 27 (ثنائي)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main" id="main">
+  <section class="hero">
+    <span class="eyebrow">♙ &nbsp;نظام الإشراف الرياضي المتكامل</span>
+    <h2>بطولات دوري الحلقات القرآنية والأنشطة الرياضية</h2>
+    <p class="desc">
+      منصة موحدة للمشرفين الرياضيين والمشاركين لمتابعة نتائج المباريات،
+      جداول الترتيب، قوائم الطلاب، وبطولات خروج المغلوب والألعاب الترفيهية من الجوال مباشرة.
+    </p>
+
+    <div class="supervisor">
+      <span>إشراف</span>
+      <strong>محمد بن عبدالحكيم السعيد/جواد بن خالد العنقري</strong>
+      <small>8 بطولات نشطة</small>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">⚽ بطولات كرة القدم</h2>
+    <div class="grid">
+      <button class="card" data-name="كأس الحلقة — كرة القدم">
+        <div class="cardtop"><span class="emoji">🏆</span><h3>كأس الحلقة — كرة القدم</h3></div>
+        <p>بطولة خروج مغلوب | الفائز يتأهل للدور التالي</p>
+        <span class="tag">خروج مغلوب</span>
+        <span class="meta">9 مشارك | 0/0 مباراة <b class="arrow">←</b></span>
+      </button>
+
+      <button class="card" data-name="سوبر الحلقة — كرة القدم">
+        <div class="cardtop"><span class="emoji">⚡</span><h3>سوبر الحلقة — كرة القدم</h3></div>
+        <p>3 مباريات: الأول × وصيف الكأس | بطل الكأس × وصيف الدوري | النهائي</p>
+        <span class="tag">سوبر (3 مباريات)</span>
+        <span class="meta">9 مشارك | 0/3 مباراة <b class="arrow">←</b></span>
+      </button>
+
+      <button class="card" data-name="دوري كرة القدم (دوري الحلقات)">
+        <div class="cardtop"><span class="emoji">⚽</span><h3>دوري كرة القدم (دوري الحلقات)</h3></div>
+        <p>9 فرق | دور واحد (9 جولات) | الإثنين والأربعاء</p>
+        <span class="tag">دوري</span>
+        <span class="meta">9 مشارك | 10/36 مباراة <b class="arrow">←</b></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">🎯 الرياضات والألعاب الترفيهية</h2>
+    <div class="grid">
+      <button class="card" data-name="بطولة فيفا 27 (FIFA 27)">
+        <div class="cardtop"><span class="emoji">🎮</span><h3>بطولة فيفا 27 (FIFA 27)</h3></div>
+        <p>فريق مكون من اثنين (2×2) | خروج مغلوب</p>
+        <span class="tag">خروج مغلوب</span>
+        <span class="meta">0 مشارك | 0/0 مباراة <b class="arrow">←</b></span>
+      </button>
+
+      <button class="card" data-name="كرة قدم الطاولة (فرفيرة)">
+        <div class="cardtop"><span class="emoji">🕹️</span><h3>كرة قدم الطاولة (فرفيرة)</h3></div>
+        <p>فريق مكون من اثنين | خروج مغلوب</p>
+        <span class="tag">خروج مغلوب</span>
+        <span class="meta">0 مشارك | 0/0 مباراة <b class="arrow">←</b></span>
+      </button>
+
+      <button class="card" data-name="بطولة هوكي الطاولة">
+        <div class="cardtop"><span class="emoji">🏒</span><h3>بطولة هوكي الطاولة</h3></div>
+        <p>منافسات فردية | خروج مغلوب</p>
+        <span class="tag">خروج مغلوب</span>
+        <span class="meta">0 مشارك | 0/0 مباراة <b class="arrow">←</b></span>
+      </button>
+
+      <button class="card" data-name="دوري كرة الطائرة">
+        <div class="cardtop"><span class="emoji">🏐</span><h3>دوري كرة الطائرة</h3></div>
+        <p>نظام الأشواط | إدارة النتائج والترتيب</p>
+        <span class="tag">دوري</span>
+        <span class="meta">0 مشارك | 0/0 مباراة <b class="arrow">←</b></span>
+      </button>
+
+      <button class="card" data-name="بطولة تنس الطاولة">
+        <div class="cardtop"><span class="emoji">🏓</span><h3>بطولة تنس الطاولة</h3></div>
+        <p>منافسات فردية | خروج مغلوب</p>
+        <span class="tag">خروج مغلوب</span>
+        <span class="meta">0 مشارك | 0/0 مباراة <b class="arrow">←</b></span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    بوابة الإشراف الرياضي — مصممة للهواتف وسهلة الاستخدام بدون برمجة<br>
+    الحفظ التلقائي مفعّل على هذا الجهاز
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal">
+  <div class="dialog">
+    <h3>دخول المشرف</h3>
+    <p>أدخل رمز المشرف للمتابعة إلى لوحة الإدارة.</p>
+    <input type="password" placeholder="رمز المشرف" id="code">
+    <div class="row">
+      <button class="primary" id="login">متابعة</button>
+      <button class="secondary" id="close">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const toast = document.getElementById('toast');
+let timer;
+
+function say(message) {
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', () => {
+    say('تم اختيار ' + card.dataset.name);
+  });
+});
+
+document.getElementById('sync').onclick = () => {
+  say('البيانات محدثة ومتصل بالسحابة');
+};
+
+document.getElementById('home').onclick = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  say('أنت في الصفحة الرئيسية');
+};
+
+document.getElementById('tournament').onchange = event => {
+  const selected = event.target.options[event.target.selectedIndex].text;
+  say('تم اختيار ' + selected);
+};
+
+const modal = document.getElementById('modal');
+
+document.getElementById('admin').onclick = () => {
+  modal.classList.add('show');
+};
+
+document.getElementById('close').onclick = () => {
+  modal.classList.remove('show');
+};
+
+document.getElementById('login').onclick = () => {
+  say('تحقق من رمز المشرف');
+};
+
+modal.onclick = event => {
+  if (event.target === modal) {
+    modal.classList.remove('show');
+  }
+};
+</script>
+</body>
+</html>
